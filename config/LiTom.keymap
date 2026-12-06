@@ -106,12 +106,21 @@
             tap-ms = <20>;
         };
 
-        /* 右エンコーダー：画面の明るさ（LT 5 中） */
+        /* 左横エンコーダー：画面の明るさ */
         bri_up_down: behavior_sensor_rotate_brightness {
             compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
             cw-binding = <&kp C_BRI_UP>;
             ccw-binding = <&kp C_BRI_DN>;
+            tap-ms = <20>;
+        };
+
+        /* 左下（手前）エンコーダー：ズーム（⌘＋ / ⌘−） */
+        zoom_in_out: behavior_sensor_rotate_zoom {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            cw-binding = <&kp LG(KP_PLUS)>;
+            ccw-binding = <&kp LG(KP_MINUS)>;
             tap-ms = <20>;
         };
 
@@ -138,11 +147,7 @@
 &mt LSHFT CAPS  &kp LCTRL  &kp LALT  &kp LGUI  &lt RAISE SPACE  &mkp MB1            &lt LOWER RET  &kp BSPC                 &kp LANG2  &kp LANG1
             >;
 
-            sensor-bindings = <
-                &tab_slide
-                &scroll_up_down
-                &vol_up_down
-            >;
+            sensor-bindings = <&zoom_in_out &bri_up_down &vol_up_down>;
         };
 
         mouse_layer {
@@ -155,11 +160,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                      &trans    &trans
             >;
 
-            sensor-bindings = <
-                &tab_slide
-                &scroll_up_down
-                &vol_up_down
-            >;
+            sensor-bindings = <&zoom_in_out &bri_up_down &vol_up_down>;
         };
 
         scroll_layer {
@@ -172,11 +173,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                  &trans  &trans
             >;
 
-            sensor-bindings = <
-                &tab_slide
-                &scroll_up_down
-                &vol_up_down
-            >;
+            sensor-bindings = <&zoom_in_out &bri_up_down &vol_up_down>;
         };
 
         raise_layer {
@@ -189,11 +186,7 @@
 &trans    &trans    &trans     &trans  &trans     &trans      &trans  &trans                           &trans   &trans
             >;
 
-            sensor-bindings = <
-                &tab_slide
-                &scroll_up_down
-                &vol_up_down
-            >;
+            sensor-bindings = <&zoom_in_out &bri_up_down &vol_up_down>;
         };
 
         lower_layer {
@@ -206,11 +199,7 @@
 &trans        &trans      &trans         &trans      &trans      &trans      &trans  &kp DEL                             &trans      &trans
             >;
 
-            sensor-bindings = <
-                &tab_slide
-                &scroll_up_down
-                &vol_up_down
-            >;
+            sensor-bindings = <&zoom_in_out &bri_up_down &vol_up_down>;
         };
 
         bt_layer {
@@ -223,11 +212,7 @@
 &kp C_VOLUME_UP  &kp C_VOL_DN  &trans        &trans        &trans  &trans      &trans  &studio_unlock                               &trans        &trans
             >;
 
-            sensor-bindings = <
-                &tab_slide
-                &scroll_up_down
-                &bri_up_down
-            >;
+            sensor-bindings = <&zoom_in_out &bri_up_down &vol_up_down>;
         };
 
         layer_6 {
@@ -240,11 +225,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                  &trans  &trans
             >;
 
-            sensor-bindings = <
-                &tab_slide
-                &scroll_up_down
-                &vol_up_down
-            >;
+            sensor-bindings = <&zoom_in_out &bri_up_down &vol_up_down>;
         };
     };
 };
