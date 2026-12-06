@@ -27,6 +27,9 @@
 // 速いときに出力を倍にする高速モードは、段差が大きくなるので切っている。
 // 強さはZMK Studioでも変えられる（Studioで保存した値がこちらより優先）。
 &scroll_runtime_input_processor {
+    /* スクロールの速さ: 手前で 1/40 に縮めているので、ここは等倍（既定の 1/60 だとほぼ動かない） */
+    scale-multiplier = <1>;
+    scale-divisor = <1>;
     inertia-enabled;
     inertia-threshold = <1>;
     inertia-interval-ms = <10>;
