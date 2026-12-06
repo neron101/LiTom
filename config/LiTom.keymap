@@ -97,6 +97,24 @@
             tap-ms = <20>;
         };
 
+        /* 右エンコーダー：音量（通常時） */
+        vol_up_down: behavior_sensor_rotate_volume {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            cw-binding = <&kp C_VOL_UP>;
+            ccw-binding = <&kp C_VOL_DN>;
+            tap-ms = <20>;
+        };
+
+        /* 右エンコーダー：画面の明るさ（LT 5 中） */
+        bri_up_down: behavior_sensor_rotate_brightness {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            cw-binding = <&kp C_BRI_UP>;
+            ccw-binding = <&kp C_BRI_DN>;
+            tap-ms = <20>;
+        };
+
         tab_slide: behavior_sensor_rotate_tab_slide {
             compatible = "zmk,behavior-runtime-sensor-rotate";
             label = "ENCODER_TAB_SLIDE";
@@ -123,7 +141,7 @@
             sensor-bindings = <
                 &tab_slide
                 &scroll_up_down
-                &scroll_up_down
+                &vol_up_down
             >;
         };
 
@@ -140,7 +158,7 @@
             sensor-bindings = <
                 &tab_slide
                 &scroll_up_down
-                &scroll_up_down
+                &vol_up_down
             >;
         };
 
@@ -157,7 +175,7 @@
             sensor-bindings = <
                 &tab_slide
                 &scroll_up_down
-                &scroll_up_down
+                &vol_up_down
             >;
         };
 
@@ -174,7 +192,7 @@
             sensor-bindings = <
                 &tab_slide
                 &scroll_up_down
-                &scroll_up_down
+                &vol_up_down
             >;
         };
 
@@ -191,7 +209,7 @@
             sensor-bindings = <
                 &tab_slide
                 &scroll_up_down
-                &scroll_up_down
+                &vol_up_down
             >;
         };
 
@@ -208,7 +226,7 @@
             sensor-bindings = <
                 &tab_slide
                 &scroll_up_down
-                &scroll_up_down
+                &bri_up_down
             >;
         };
 
@@ -225,7 +243,7 @@
             sensor-bindings = <
                 &tab_slide
                 &scroll_up_down
-                &scroll_up_down
+                &vol_up_down
             >;
         };
     };
