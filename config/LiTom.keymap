@@ -84,16 +84,7 @@
 #define LOWER  4
 #define BT     5
 
-/ {
-    /* Space長押し + Enter長押し で BT層 */
-    conditional_layers {
-        compatible = "zmk,conditional-layers";
-        tri_layer {
-            if-layers = <RAISE LOWER>;
-            then-layer = <BT>;
-        };
-    };
-};
+/* conditional-layers（Space+EnterでBT層）は削除。これがあると MO/LT でBT層（レイヤー5）に入ってもすぐ戻されるため */
 
 / {
     behaviors {
